@@ -175,6 +175,24 @@ describe("ReferenceOptionsSettings", () => {
     expect(screen.getByRole("button", { name: "Syncing…" })).toBeDisabled();
   });
 
+  it("keeps a sync that is running when a dialog is opened", async () => {
+    state.sync.isPending = true;
+    const user = userEvent.setup();
+    renderScreen("/procurement/settings/options?list=business-units");
+    await user.click(screen.getByRole("button", { name: "Add option" }));
+    expect(state.sync.reset).not.toHaveBeenCalled();
+  });
+
+  it("keeps an Offered change that is saving when the sync starts", async () => {
+    state.change.isPending = true;
+    state.change.reset.mockClear();
+    const user = userEvent.setup();
+    renderScreen("/procurement/settings/options?list=business-units");
+    await user.click(screen.getByRole("button", { name: "Sync from HR" }));
+    expect(state.change.reset).not.toHaveBeenCalled();
+    state.change.isPending = false;
+  });
+
   it("shows what the backend refused when the business units could not be read", () => {
     state.sync.isError = true;
     state.sync.error = new Error("Error reading the business units from the HRIS.");

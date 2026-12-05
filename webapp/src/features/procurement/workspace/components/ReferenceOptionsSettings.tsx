@@ -234,11 +234,11 @@ export default function ReferenceOptionsSettings() {
   );
   const openDialog = (target: ReferenceSetting | "new") => {
     switchOffered.reset();
-    sync.reset();
+    if (!sync.isPending) sync.reset();
     setEditing(target);
   };
   const syncFromHr = () => {
-    switchOffered.reset();
+    if (!switchOffered.isPending) switchOffered.reset();
     sync.mutate(undefined, { onSuccess: (result) => showSuccess(syncMessage(result)) });
   };
   const saveOffered = (option: ReferenceSetting, isActive: boolean) =>
