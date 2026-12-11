@@ -633,7 +633,6 @@ export const DIRECTORY_CATALOG: readonly DirectoryEntry[] = [
     href: "/finance/procurement/requests",
     icon: ShoppingCartIcon,
     category: "Finance",
-    previewFlag: "procurement",
     tags: ["Procurement", "Purchase Request", "Hardware", "Vendor", "Equipment"],
     hasWebApp: true,
     keywords: [
